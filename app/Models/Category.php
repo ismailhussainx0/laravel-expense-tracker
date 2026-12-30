@@ -11,9 +11,14 @@ class Category extends Model
         'type'
     ];
 
-    // relationship
+    // User relationship BelongTo
     public function user(){
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    // transaction relationship hasMany
+    public function transactions(){
+        return $this->hasMany(Transaction::class, 'category_id', 'id');
     }
 
 }
