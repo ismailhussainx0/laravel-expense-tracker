@@ -45,9 +45,12 @@ class CategoryController extends Controller
 
         $user = User::find(1);
 
+        $user->categories()->create([
+            'name' => $validatedData['category_name'],
+            'type' => $validatedData['category_type']
+        ]);
 
-
-
+        return redirect('/all-categories');
     }
 
 
